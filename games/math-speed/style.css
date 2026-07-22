@@ -1,0 +1,131 @@
+/* ============================================================
+   Math Speed — Game-Specific Styles
+   ============================================================ */
+
+.difficulty-selector {
+    display: flex;
+    gap: var(--space-sm);
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.difficulty-btn.active {
+    background: var(--gradient-amber);
+    color: #fff;
+    border-color: transparent;
+    box-shadow: var(--shadow-glow-amber);
+}
+
+/* Problem Area */
+.math-problem-area {
+    text-align: center;
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.math-problem {
+    font-size: 3.5rem;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    margin-bottom: var(--space-xl);
+    min-height: 5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: scaleIn 0.2s ease;
+}
+
+.math-input-wrapper {
+    display: flex;
+    gap: var(--space-md);
+    justify-content: center;
+    align-items: center;
+}
+
+.math-input {
+    width: 200px;
+    padding: var(--space-md) var(--space-lg);
+    background: var(--bg-glass);
+    border: 2px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    color: var(--text-primary);
+    font-family: var(--font-family);
+    font-size: var(--font-2xl);
+    font-weight: 700;
+    text-align: center;
+    outline: none;
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+    -moz-appearance: textfield;
+}
+
+.math-input::-webkit-inner-spin-button,
+.math-input::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.math-input:focus {
+    border-color: var(--accent-amber);
+    box-shadow: 0 0 20px rgba(249, 199, 79, 0.2);
+}
+
+.math-submit-btn {
+    width: 56px;
+    height: 56px;
+    border-radius: var(--radius-md);
+    font-size: var(--font-xl);
+    font-weight: 700;
+    color: #fff;
+    flex-shrink: 0;
+    transition: transform var(--transition-fast);
+}
+
+.math-submit-btn:hover {
+    transform: scale(1.05);
+}
+
+/* Feedback flash */
+.math-feedback {
+    height: 2rem;
+    font-size: var(--font-lg);
+    font-weight: 700;
+    margin-bottom: var(--space-md);
+    transition: opacity 0.2s ease;
+}
+
+.math-feedback.correct {
+    color: var(--accent-green);
+    animation: feedbackPop 0.3s ease;
+}
+
+.math-feedback.wrong {
+    color: var(--accent-red);
+    animation: feedbackShake 0.3s ease;
+}
+
+@keyframes feedbackPop {
+    0% { transform: scale(0.8); opacity: 0; }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes feedbackShake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-8px); }
+    40% { transform: translateX(8px); }
+    60% { transform: translateX(-4px); }
+    80% { transform: translateX(4px); }
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .math-problem {
+        font-size: 2.5rem;
+    }
+
+    .math-input {
+        width: 150px;
+        font-size: var(--font-xl);
+    }
+}

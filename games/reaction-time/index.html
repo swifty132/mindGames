@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Reaction Time — Test your reflexes by clicking as fast as possible when the screen changes color.">
+    <title>Reaction Time — MindGames</title>
+    <link rel="stylesheet" href="../../styles/main.css">
+    <link rel="stylesheet" href="../../styles/games.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-page">
+        <!-- Game Navbar -->
+        <div class="game-navbar">
+            <a href="../../index.html" class="back-btn">
+                <span class="arrow">←</span> Dashboard
+            </a>
+            <div class="game-title">🎯 Reaction Time</div>
+            <div class="game-score-display" id="hud-round">Round 0/5</div>
+        </div>
+
+        <div class="game-container">
+            <!-- Pre-Game Screen -->
+            <div id="screen-start" class="screen">
+                <span class="screen-icon">🎯</span>
+                <h1 class="screen-title">Reaction <span class="gradient-text-magenta">Time</span></h1>
+                <p class="screen-description">
+                    Test your reflexes! Wait for the screen to turn green, then click as fast as you can. Your average time across 5 rounds is your score.
+                </p>
+                <ul class="screen-instructions">
+                    <li>
+                        <span class="step-num" style="background:var(--gradient-magenta);">1</span>
+                        Click the zone to begin each round
+                    </li>
+                    <li>
+                        <span class="step-num" style="background:var(--gradient-magenta);">2</span>
+                        Wait for the color to change to green
+                    </li>
+                    <li>
+                        <span class="step-num" style="background:var(--gradient-magenta);">3</span>
+                        Click as fast as you can! Don't click too early
+                    </li>
+                </ul>
+                <button class="btn btn-lg" id="btn-start" style="margin-top:var(--space-xl);background:var(--gradient-magenta);color:#fff;">
+                    Start Test →
+                </button>
+            </div>
+
+            <!-- Game Screen -->
+            <div id="screen-game" class="screen hidden">
+                <div class="game-hud">
+                    <div class="hud-item">
+                        <div class="hud-value gradient-text-magenta" id="hud-current-round">1 / 5</div>
+                        <div class="hud-label">Round</div>
+                    </div>
+                    <div class="hud-item">
+                        <div class="hud-value gradient-text" id="hud-best-time">—</div>
+                        <div class="hud-label">Best</div>
+                    </div>
+                    <div class="hud-item">
+                        <div class="hud-value gradient-text-amber" id="hud-avg-time">—</div>
+                        <div class="hud-label">Average</div>
+                    </div>
+                </div>
+
+                <div id="reaction-zone" class="reaction-zone state-waiting">
+                    <div class="reaction-content">
+                        <div class="reaction-icon" id="rz-icon">🎯</div>
+                        <div class="reaction-text" id="rz-text">Click to start round</div>
+                        <div class="reaction-time-display" id="rz-time"></div>
+                    </div>
+                </div>
+
+                <div id="round-dots" class="round-dots"></div>
+            </div>
+
+            <!-- Results Screen -->
+            <div id="screen-results" class="screen hidden">
+                <span class="screen-icon">⚡</span>
+                <div class="results-card glass-strong">
+                    <h2 class="screen-title">Results</h2>
+                    <div id="high-score-badge" class="new-high-score" style="display:none;">
+                        ⭐ New Best Time!
+                    </div>
+                    <div class="results-score gradient-text-magenta" id="result-score">0ms</div>
+                    <div class="results-label">Average Reaction Time</div>
+                    <div class="results-details">
+                        <div class="detail">
+                            <div class="detail-value" id="result-best">0ms</div>
+                            <div class="detail-label">Best Round</div>
+                        </div>
+                        <div class="detail">
+                            <div class="detail-value" id="result-worst">0ms</div>
+                            <div class="detail-label">Worst Round</div>
+                        </div>
+                        <div class="detail">
+                            <div class="detail-value" id="result-rounds">5</div>
+                            <div class="detail-label">Rounds</div>
+                        </div>
+                        <div class="detail">
+                            <div class="detail-value" id="result-all-time">0ms</div>
+                            <div class="detail-label">All-Time Best</div>
+                        </div>
+                    </div>
+
+                    <div id="round-breakdown" class="round-breakdown"></div>
+
+                    <div class="results-actions">
+                        <button class="btn btn-lg" id="btn-replay" style="background:var(--gradient-magenta);color:#fff;">Try Again</button>
+                        <a href="../../index.html" class="btn btn-secondary btn-lg">Dashboard</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../../scripts/utils.js"></script>
+    <script src="logic.js"></script>
+</body>
+</html>

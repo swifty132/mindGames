@@ -1,0 +1,274 @@
+/* ============================================================
+   MindGames — Shared Game Styles
+   ============================================================ */
+
+/* -- Game Layout -- */
+.game-page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.game-navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-md) var(--space-lg);
+    background: rgba(10, 10, 26, 0.8);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border-subtle);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+}
+
+.game-navbar .back-btn {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    font-size: var(--font-sm);
+    font-weight: 500;
+    color: var(--text-secondary);
+    transition: color var(--transition-fast);
+    text-decoration: none;
+}
+
+.game-navbar .back-btn:hover {
+    color: var(--text-primary);
+}
+
+.game-navbar .back-btn .arrow {
+    font-size: var(--font-lg);
+    transition: transform var(--transition-fast);
+}
+
+.game-navbar .back-btn:hover .arrow {
+    transform: translateX(-3px);
+}
+
+.game-navbar .game-title {
+    font-weight: 700;
+    font-size: var(--font-lg);
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+}
+
+.game-navbar .game-score-display {
+    font-size: var(--font-sm);
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+/* -- Game Container -- */
+.game-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-xl);
+    max-width: 800px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+/* -- Pre-Game Screen -- */
+.screen {
+    text-align: center;
+    width: 100%;
+    animation: fadeInUp 0.4s ease forwards;
+}
+
+.screen.hidden {
+    display: none;
+}
+
+.screen-icon {
+    font-size: 4rem;
+    margin-bottom: var(--space-lg);
+    display: block;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+.screen-title {
+    font-size: var(--font-3xl);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: var(--space-md);
+}
+
+.screen-description {
+    font-size: var(--font-base);
+    color: var(--text-secondary);
+    max-width: 450px;
+    margin: 0 auto var(--space-xl);
+    line-height: 1.6;
+}
+
+.screen-instructions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    margin-bottom: var(--space-xl);
+    text-align: left;
+    max-width: 400px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.screen-instructions li {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-sm);
+    font-size: var(--font-sm);
+    color: var(--text-secondary);
+    padding: var(--space-sm) 0;
+}
+
+.screen-instructions li .step-num {
+    width: 24px;
+    height: 24px;
+    border-radius: var(--radius-full);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--font-xs);
+    font-weight: 700;
+    flex-shrink: 0;
+    color: #fff;
+}
+
+/* -- Post-Game / Results Screen -- */
+.results-card {
+    padding: var(--space-2xl);
+    max-width: 450px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.results-score {
+    font-size: var(--font-5xl);
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    margin: var(--space-lg) 0 var(--space-sm);
+}
+
+.results-label {
+    font-size: var(--font-sm);
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 600;
+    margin-bottom: var(--space-xl);
+}
+
+.results-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-md);
+    margin-bottom: var(--space-xl);
+    padding: var(--space-lg);
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: var(--radius-md);
+}
+
+.results-details .detail {
+    text-align: center;
+}
+
+.results-details .detail-value {
+    font-size: var(--font-xl);
+    font-weight: 700;
+    margin-bottom: 2px;
+}
+
+.results-details .detail-label {
+    font-size: var(--font-xs);
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.new-high-score {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    padding: var(--space-xs) var(--space-md);
+    background: rgba(249, 199, 79, 0.15);
+    border: 1px solid rgba(249, 199, 79, 0.3);
+    border-radius: var(--radius-xl);
+    font-size: var(--font-xs);
+    font-weight: 700;
+    color: var(--accent-amber);
+    margin-bottom: var(--space-lg);
+    animation: scaleIn 0.3s ease forwards;
+}
+
+.results-actions {
+    display: flex;
+    gap: var(--space-md);
+    justify-content: center;
+}
+
+/* -- Game Timer / HUD -- */
+.game-hud {
+    display: flex;
+    justify-content: center;
+    gap: var(--space-2xl);
+    margin-bottom: var(--space-xl);
+    width: 100%;
+}
+
+.hud-item {
+    text-align: center;
+}
+
+.hud-value {
+    font-size: var(--font-3xl);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.02em;
+}
+
+.hud-label {
+    font-size: var(--font-xs);
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 600;
+    margin-top: var(--space-xs);
+}
+
+/* -- Progress Bar -- */
+.progress-bar-container {
+    width: 100%;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 3px;
+    margin-bottom: var(--space-xl);
+    overflow: hidden;
+}
+
+.progress-bar-fill {
+    height: 100%;
+    border-radius: 3px;
+    transition: width 0.3s ease;
+}
+
+/* -- Responsive -- */
+@media (max-width: 768px) {
+    .game-container {
+        padding: var(--space-md);
+    }
+
+    .results-actions {
+        flex-direction: column;
+    }
+
+    .results-actions .btn {
+        width: 100%;
+    }
+}

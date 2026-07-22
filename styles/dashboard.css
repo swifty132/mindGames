@@ -1,0 +1,336 @@
+/* ============================================================
+   MindGames — Dashboard Styles
+   ============================================================ */
+
+/* -- Hero Section -- */
+.hero {
+    padding: var(--space-3xl) 0 var(--space-2xl);
+    text-align: center;
+    position: relative;
+}
+
+.hero h1 {
+    font-size: var(--font-5xl);
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    margin-bottom: var(--space-md);
+}
+
+.hero .subtitle {
+    font-size: var(--font-lg);
+    color: var(--text-secondary);
+    max-width: 500px;
+    margin: 0 auto var(--space-xl);
+}
+
+.hero .streak-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: var(--space-sm) var(--space-lg);
+    background: rgba(249, 199, 79, 0.1);
+    border: 1px solid rgba(249, 199, 79, 0.2);
+    border-radius: var(--radius-xl);
+    font-size: var(--font-sm);
+    font-weight: 600;
+    color: var(--accent-amber);
+    animation: fadeInUp 0.6s ease forwards;
+}
+
+.hero .streak-badge .fire {
+    font-size: var(--font-lg);
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+/* -- Stats Overview -- */
+.stats-overview {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--space-lg);
+    margin-bottom: var(--space-3xl);
+}
+
+.stat-card {
+    padding: var(--space-xl);
+    text-align: center;
+    transition: all var(--transition-normal);
+    position: relative;
+    overflow: hidden;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+    background: var(--bg-card-hover);
+}
+
+.stat-card .stat-icon {
+    font-size: var(--font-3xl);
+    margin-bottom: var(--space-md);
+    display: block;
+}
+
+.stat-card .stat-value {
+    font-size: var(--font-4xl);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    margin-bottom: var(--space-xs);
+}
+
+.stat-card .stat-label {
+    font-size: var(--font-sm);
+    color: var(--text-secondary);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+/* Colored top accent on stat cards */
+.stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+
+.stat-card:nth-child(1)::before { background: var(--gradient-cyan); }
+.stat-card:nth-child(2)::before { background: var(--gradient-amber); }
+.stat-card:nth-child(3)::before { background: var(--gradient-magenta); }
+.stat-card:nth-child(4)::before { background: var(--gradient-green); }
+
+/* -- Section Headers -- */
+.section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--space-xl);
+}
+
+.section-header h2 {
+    font-size: var(--font-2xl);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.section-header .section-subtitle {
+    font-size: var(--font-sm);
+    color: var(--text-secondary);
+}
+
+/* -- Game Library Grid -- */
+.game-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: var(--space-lg);
+    margin-bottom: var(--space-3xl);
+}
+
+.game-card {
+    padding: var(--space-xl) var(--space-xl) var(--space-lg);
+    transition: all var(--transition-normal);
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+.game-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-lg);
+}
+
+.game-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    transition: height var(--transition-slow);
+}
+
+.game-card:hover::before {
+    height: 6px;
+}
+
+.game-card .card-header {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    margin-bottom: var(--space-md);
+}
+
+.game-card .card-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--font-2xl);
+    flex-shrink: 0;
+}
+
+.game-card .card-title {
+    font-size: var(--font-xl);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+.game-card .card-category {
+    font-size: var(--font-xs);
+    color: var(--text-muted);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+.game-card .card-description {
+    font-size: var(--font-sm);
+    color: var(--text-secondary);
+    line-height: 1.5;
+    margin-bottom: var(--space-lg);
+}
+
+.game-card .card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: var(--space-md);
+    border-top: 1px solid var(--border-subtle);
+}
+
+.game-card .card-stat {
+    font-size: var(--font-xs);
+    color: var(--text-muted);
+}
+
+.game-card .card-stat strong {
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+.game-card .play-btn {
+    padding: var(--space-sm) var(--space-lg);
+    border-radius: var(--radius-md);
+    font-weight: 600;
+    font-size: var(--font-xs);
+    color: #fff;
+    transition: all var(--transition-fast);
+}
+
+.game-card .play-btn:hover {
+    transform: scale(1.05);
+}
+
+/* -- Recent Activity -- */
+.activity-section {
+    margin-bottom: var(--space-3xl);
+}
+
+.activity-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+}
+
+.activity-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    padding: var(--space-md) var(--space-lg);
+    transition: background var(--transition-fast);
+}
+
+.activity-item:hover {
+    background: var(--bg-card-hover);
+}
+
+.activity-item .activity-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--font-lg);
+    flex-shrink: 0;
+}
+
+.activity-item .activity-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.activity-item .activity-game {
+    font-weight: 600;
+    font-size: var(--font-sm);
+}
+
+.activity-item .activity-detail {
+    font-size: var(--font-xs);
+    color: var(--text-muted);
+}
+
+.activity-item .activity-score {
+    font-weight: 700;
+    font-size: var(--font-lg);
+    flex-shrink: 0;
+}
+
+.activity-item .activity-time {
+    font-size: var(--font-xs);
+    color: var(--text-muted);
+    flex-shrink: 0;
+    min-width: 60px;
+    text-align: right;
+}
+
+.empty-state {
+    text-align: center;
+    padding: var(--space-3xl);
+    color: var(--text-muted);
+}
+
+.empty-state .empty-icon {
+    font-size: 3rem;
+    margin-bottom: var(--space-md);
+    display: block;
+}
+
+.empty-state p {
+    font-size: var(--font-sm);
+}
+
+/* -- Footer -- */
+.footer {
+    text-align: center;
+    padding: var(--space-2xl) 0;
+    border-top: 1px solid var(--border-subtle);
+    color: var(--text-muted);
+    font-size: var(--font-xs);
+}
+
+/* -- Responsive -- */
+@media (max-width: 768px) {
+    .hero {
+        padding: var(--space-2xl) 0 var(--space-xl);
+    }
+
+    .stats-overview {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .game-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .stats-overview {
+        grid-template-columns: 1fr;
+    }
+}

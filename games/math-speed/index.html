@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Math Speed — Solve arithmetic problems as fast as you can to sharpen your mental math.">
+    <title>Math Speed — MindGames</title>
+    <link rel="stylesheet" href="../../styles/main.css">
+    <link rel="stylesheet" href="../../styles/games.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-page">
+        <!-- Game Navbar -->
+        <div class="game-navbar">
+            <a href="../../index.html" class="back-btn">
+                <span class="arrow">←</span> Dashboard
+            </a>
+            <div class="game-title">⚡ Math Speed</div>
+            <div class="game-score-display" id="hud-score">Score: 0</div>
+        </div>
+
+        <div class="game-container">
+            <!-- Pre-Game Screen -->
+            <div id="screen-start" class="screen">
+                <span class="screen-icon">⚡</span>
+                <h1 class="screen-title">Math <span class="gradient-text-amber">Speed</span></h1>
+                <p class="screen-description">
+                    Solve as many arithmetic problems as you can in 60 seconds. Each correct answer earns points, but wrong answers cost time!
+                </p>
+                <ul class="screen-instructions">
+                    <li>
+                        <span class="step-num" style="background:var(--gradient-amber);">1</span>
+                        A math problem appears on screen
+                    </li>
+                    <li>
+                        <span class="step-num" style="background:var(--gradient-amber);">2</span>
+                        Type your answer and press Enter
+                    </li>
+                    <li>
+                        <span class="step-num" style="background:var(--gradient-amber);">3</span>
+                        Problems get harder as you score more
+                    </li>
+                </ul>
+
+                <div class="difficulty-selector">
+                    <button class="btn btn-secondary difficulty-btn active" data-difficulty="easy">Easy</button>
+                    <button class="btn btn-secondary difficulty-btn" data-difficulty="medium">Medium</button>
+                    <button class="btn btn-secondary difficulty-btn" data-difficulty="hard">Hard</button>
+                </div>
+
+                <button class="btn btn-primary btn-lg" id="btn-start" style="margin-top:var(--space-xl);background:var(--gradient-amber);">
+                    Start Game →
+                </button>
+            </div>
+
+            <!-- Game Screen -->
+            <div id="screen-game" class="screen hidden">
+                <div class="progress-bar-container">
+                    <div class="progress-bar-fill" id="timer-bar" style="width:100%;background:var(--gradient-amber);"></div>
+                </div>
+                <div class="game-hud">
+                    <div class="hud-item">
+                        <div class="hud-value gradient-text-amber" id="hud-timer">60</div>
+                        <div class="hud-label">Seconds</div>
+                    </div>
+                    <div class="hud-item">
+                        <div class="hud-value gradient-text" id="hud-correct">0</div>
+                        <div class="hud-label">Correct</div>
+                    </div>
+                    <div class="hud-item">
+                        <div class="hud-value gradient-text-magenta" id="hud-streak">0</div>
+                        <div class="hud-label">Streak</div>
+                    </div>
+                </div>
+
+                <div class="math-problem-area">
+                    <div id="feedback" class="math-feedback"></div>
+                    <div id="math-problem" class="math-problem">12 + 7</div>
+                    <div class="math-input-wrapper">
+                        <input type="number" id="math-input" class="math-input" placeholder="?" autocomplete="off" autofocus>
+                        <button class="btn math-submit-btn" id="btn-submit" style="background:var(--gradient-amber);">→</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Screen -->
+            <div id="screen-results" class="screen hidden">
+                <span class="screen-icon">🏆</span>
+                <div class="results-card glass-strong">
+                    <h2 class="screen-title">Time's Up!</h2>
+                    <div id="high-score-badge" class="new-high-score" style="display:none;">
+                        ⭐ New High Score!
+                    </div>
+                    <div class="results-score gradient-text-amber" id="result-score">0</div>
+                    <div class="results-label">Points</div>
+                    <div class="results-details">
+                        <div class="detail">
+                            <div class="detail-value" id="result-correct">0</div>
+                            <div class="detail-label">Correct</div>
+                        </div>
+                        <div class="detail">
+                            <div class="detail-value" id="result-wrong">0</div>
+                            <div class="detail-label">Wrong</div>
+                        </div>
+                        <div class="detail">
+                            <div class="detail-value" id="result-streak">0</div>
+                            <div class="detail-label">Best Streak</div>
+                        </div>
+                        <div class="detail">
+                            <div class="detail-value" id="result-best">0</div>
+                            <div class="detail-label">Best Score</div>
+                        </div>
+                    </div>
+                    <div class="results-actions">
+                        <button class="btn btn-lg" id="btn-replay" style="background:var(--gradient-amber);color:#fff;">Play Again</button>
+                        <a href="../../index.html" class="btn btn-secondary btn-lg">Dashboard</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../../scripts/utils.js"></script>
+    <script src="logic.js"></script>
+</body>
+</html>

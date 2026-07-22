@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Memory Match — Flip cards and find matching pairs to train your visual memory.">
+    <title>Memory Match — MindGames</title>
+    <link rel="stylesheet" href="../../styles/main.css">
+    <link rel="stylesheet" href="../../styles/games.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-page">
+        <!-- Game Navbar -->
+        <div class="game-navbar">
+            <a href="../../index.html" class="back-btn">
+                <span class="arrow">←</span> Dashboard
+            </a>
+            <div class="game-title">🧠 Memory Match</div>
+            <div class="game-score-display" id="hud-score">Score: 0</div>
+        </div>
+
+        <div class="game-container">
+            <!-- Pre-Game Screen -->
+            <div id="screen-start" class="screen">
+                <span class="screen-icon">🧠</span>
+                <h1 class="screen-title">Memory <span class="gradient-text">Match</span></h1>
+                <p class="screen-description">
+                    Flip cards to reveal symbols and match pairs. Find all pairs in as few moves as possible!
+                </p>
+                <ul class="screen-instructions">
+                    <li>
+                        <span class="step-num" style="background:var(--gradient-cyan);">1</span>
+                        Click a card to flip it over
+                    </li>
+                    <li>
+                        <span class="step-num" style="background:var(--gradient-cyan);">2</span>
+                        Click a second card to find its match
+                    </li>
+                    <li>
+                        <span class="step-num" style="background:var(--gradient-cyan);">3</span>
+                        Match all pairs to win — fewer moves = higher score
+                    </li>
+                </ul>
+
+                <div class="difficulty-selector">
+                    <button class="btn btn-secondary difficulty-btn active" data-pairs="6">Easy (6 pairs)</button>
+                    <button class="btn btn-secondary difficulty-btn" data-pairs="8">Medium (8 pairs)</button>
+                    <button class="btn btn-secondary difficulty-btn" data-pairs="10">Hard (10 pairs)</button>
+                </div>
+
+                <button class="btn btn-primary btn-lg" id="btn-start" style="margin-top:var(--space-xl);">
+                    Start Game →
+                </button>
+            </div>
+
+            <!-- Game Screen -->
+            <div id="screen-game" class="screen hidden">
+                <div class="game-hud">
+                    <div class="hud-item">
+                        <div class="hud-value gradient-text" id="hud-moves">0</div>
+                        <div class="hud-label">Moves</div>
+                    </div>
+                    <div class="hud-item">
+                        <div class="hud-value gradient-text-amber" id="hud-pairs">0 / 6</div>
+                        <div class="hud-label">Pairs Found</div>
+                    </div>
+                    <div class="hud-item">
+                        <div class="hud-value gradient-text-magenta" id="hud-timer">0:00</div>
+                        <div class="hud-label">Time</div>
+                    </div>
+                </div>
+                <div id="card-grid" class="card-grid"></div>
+            </div>
+
+            <!-- Results Screen -->
+            <div id="screen-results" class="screen hidden">
+                <span class="screen-icon">🎉</span>
+                <div class="results-card glass-strong">
+                    <h2 class="screen-title">Well Done!</h2>
+                    <div id="high-score-badge" class="new-high-score" style="display:none;">
+                        ⭐ New High Score!
+                    </div>
+                    <div class="results-score gradient-text" id="result-score">0</div>
+                    <div class="results-label">Points</div>
+                    <div class="results-details">
+                        <div class="detail">
+                            <div class="detail-value" id="result-moves">0</div>
+                            <div class="detail-label">Moves</div>
+                        </div>
+                        <div class="detail">
+                            <div class="detail-value" id="result-time">0:00</div>
+                            <div class="detail-label">Time</div>
+                        </div>
+                        <div class="detail">
+                            <div class="detail-value" id="result-pairs">0</div>
+                            <div class="detail-label">Pairs</div>
+                        </div>
+                        <div class="detail">
+                            <div class="detail-value" id="result-best">0</div>
+                            <div class="detail-label">Best Score</div>
+                        </div>
+                    </div>
+                    <div class="results-actions">
+                        <button class="btn btn-primary btn-lg" id="btn-replay">Play Again</button>
+                        <a href="../../index.html" class="btn btn-secondary btn-lg">Dashboard</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../../scripts/utils.js"></script>
+    <script src="logic.js"></script>
+</body>
+</html>

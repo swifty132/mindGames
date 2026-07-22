@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="MindGames — A brain training app to keep your mind sharp. Play memory, math, and reflex games and track your progress.">
+    <title>MindGames — Train Your Brain</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/dashboard.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="navbar-brand">
+                <span class="logo-icon">🧠</span>
+                <span class="gradient-text">MindGames</span>
+            </a>
+            <div class="navbar-links">
+                <a href="index.html" class="active">Dashboard</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div id="streak-badge" class="streak-badge" style="display:none;"></div>
+            <h1>
+                Train Your <span class="gradient-text">Brain</span>
+            </h1>
+            <p class="subtitle">
+                Play quick games designed to improve memory, speed, and focus. Track your progress and build a daily habit.
+            </p>
+        </div>
+    </section>
+
+    <!-- Stats Overview -->
+    <section class="container">
+        <div class="section-header">
+            <h2>Your Progress</h2>
+        </div>
+        <div id="stats-overview" class="stats-overview stagger-children">
+            <!-- Rendered by dashboard.js -->
+        </div>
+    </section>
+
+    <!-- Game Library -->
+    <section class="container">
+        <div class="section-header">
+            <h2>Games</h2>
+            <span class="section-subtitle">Choose a challenge</span>
+        </div>
+        <div id="game-grid" class="game-grid stagger-children">
+            <!-- Rendered by dashboard.js -->
+        </div>
+    </section>
+
+    <!-- Recent Activity -->
+    <section class="container activity-section">
+        <div class="section-header">
+            <h2>Recent Activity</h2>
+        </div>
+        <div id="activity-list" class="activity-list stagger-children">
+            <!-- Rendered by dashboard.js -->
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>MindGames &copy; 2026 — Keep your brain sharp, one game at a time.</p>
+        </div>
+    </footer>
+
+    <script src="scripts/utils.js"></script>
+    <script src="scripts/main.js"></script>
+    <script src="scripts/dashboard.js"></script>
+</body>
+</html>
